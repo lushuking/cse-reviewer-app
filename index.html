@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE Exam Interactive Reviewer | Choice Cards & Randomizer</title>
+  <meta name="description" content="Engaging Civil Service Examination reviewer web app featuring randomized choice cards, full rationales, and mobile-friendly study modes.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div>
+          <h1 class="brand-title">CSE Pro Reviewer</h1>
+        </div>
+        <span class="brand-badge">2026 Edition</span>
+      </div>
+
+      <div class="header-controls">
+        <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound Effects">
+          <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+        </button>
+        <button id="restartBtn" class="icon-btn" title="Shuffle & Restart Quiz">
+          <i class="fa-solid fa-shuffle"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Wrapper -->
+  <main class="main-wrapper">
+
+    <!-- Top Dashboard Stats -->
+    <section class="dashboard-bar">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">
+          <i class="fa-solid fa-fire"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="streakVal">0</div>
+          <div class="stat-label">Current Streak</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+          <i class="fa-solid fa-bullseye"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="accuracyVal">100%</div>
+          <div class="stat-label">Accuracy Rate</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(251, 191, 36, 0.15); color: #fbbf24;">
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="starredVal">0</div>
+          <div class="stat-label">Starred Questions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <nav class="categories-bar" id="categoriesBar">
+      <button class="category-pill active" data-category="all">
+        <i class="fa-solid fa-layer-group"></i> All Subjects
+      </button>
+      <button class="category-pill" data-category="Synonyms">
+        <i class="fa-solid fa-book-bookmark"></i> Synonyms
+      </button>
+      <button class="category-pill" data-category="Antonyms">
+        <i class="fa-solid fa-right-left"></i> Antonyms
+      </button>
+      <button class="category-pill" data-category="Sentence Completion">
+        <i class="fa-solid fa-pen-nib"></i> Sentence Completion
+      </button>
+      <button class="category-pill" data-category="Grammar & Correct Usage">
+        <i class="fa-solid fa-spell-check"></i> English Grammar
+      </button>
+      <button class="category-pill" data-category="Filipino">
+        <i class="fa-solid fa-language"></i> Filipino
+      </button>
+      <button class="category-pill" data-category="Philippine Constitution & Ethics">
+        <i class="fa-solid fa-scale-balanced"></i> Constitution & Ethics
+      </button>
+      <button class="category-pill" data-category="Numerical & Math">
+        <i class="fa-solid fa-calculator"></i> Math & Problem Solving
+      </button>
+      <button class="category-pill" data-category="Logic & Reasoning">
+        <i class="fa-solid fa-brain"></i> Logic & Reasoning
+      </button>
+      <button class="category-pill" data-category="starred">
+        <i class="fa-solid fa-star"></i> Starred Items
+      </button>
+    </nav>
+
+    <!-- Main Quiz Card Area -->
+    <section class="quiz-card-container" id="quizContainer">
+
+      <!-- Progress Header -->
+      <div class="quiz-progress-header">
+        <div class="progress-meta">
+          <span class="category-tag" id="currentCategoryTag">Category</span>
+          <span id="questionProgressText">Question 1 of 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Question Text Prompt -->
+      <div class="question-box" id="questionText">
+        Loading question...
+      </div>
+
+      <!-- Randomized Choice Cards Grid -->
+      <div class="choices-grid" id="choicesGrid">
+        <!-- Dynamically generated choice cards -->
+      </div>
+
+      <!-- Rationale Accordion Card -->
+      <div class="rationale-card" id="rationaleCard">
+        <div class="rationale-header">
+          <i class="fa-solid fa-lightbulb"></i> Explanation & Rationale
+        </div>
+        <div class="rationale-body" id="rationaleText">
+          Select an answer above to reveal the rationale.
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="quiz-actions">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button class="action-btn-secondary" id="starBtn">
+            <i class="fa-regular fa-star" id="starIcon"></i> Star Item
+          </button>
+          <button class="action-btn-secondary" id="toggleRationaleBtn">
+            <i class="fa-solid fa-eye"></i> Rationale
+          </button>
+        </div>
+
+        <button class="action-btn" id="nextBtn">
+          Next Question <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Desktop Keyboard Legend -->
+      <div class="keyboard-hints">
+        <span><span class="kbd-key">1</span>-<span class="kbd-key">4</span> / <span class="kbd-key">A</span>-<span class="kbd-key">D</span> Pick Answer</span>
+        <span>•</span>
+        <span><span class="kbd-key">Space</span> / <span class="kbd-key">Enter</span> Next Question</span>
+        <span>•</span>
+        <span><span class="kbd-key">R</span> Rationale</span>
+        <span>•</span>
+        <span><span class="kbd-key">B</span> Bookmark</span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Quiz Completed Modal -->
+  <div class="modal-overlay" id="scoreModal">
+    <div class="modal-content">
+      <div style="font-size: 2.5rem; color: #fbbf24;">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <h2 style="font-size: 1.5rem; font-weight: 800;">Session Complete!</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Great job! Here is your performance overview for this session.</p>
+
+      <div class="score-circle">
+        <span class="score-num" id="finalScoreVal">0</span>
+        <span class="score-total" id="finalScoreTotal">out of 10</span>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem;">
+        <button class="action-btn" id="modalRestartBtn">
+          <i class="fa-solid fa-shuffle"></i> Practice Again (Shuffled)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
